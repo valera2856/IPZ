@@ -1,0 +1,233 @@
+﻿<Window
+    Title="Пошук рейсів"
+    WindowStartupLocation="CenterScreen"
+    WindowState="Maximized"
+    mc:Ignorable="d"
+    x:Class="lab4_15.Pages.SearchFlights"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:lab4_15.Pages"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Window.Resources>
+        <ResourceDictionary Source="../styles.xaml" />
+    </Window.Resources>
+
+    <Grid Background="{StaticResource PrimaryBackgroundBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="450" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!--  Ліва панель  -->
+        <Border
+            Background="{StaticResource SecondaryBackgroundBrush}"
+            CornerRadius="0,30,30,0"
+            Margin="0,20,0,20">
+            <Grid Margin="30">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!--  Заголовок  -->
+                <StackPanel Grid.Row="0">
+                    <Grid>
+                        <Path
+                            Data="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"
+                            Height="60"
+                            Style="{StaticResource IconPath}"
+                            Width="60">
+                            <Path.RenderTransform>
+                                <RotateTransform Angle="-15" CenterX="30" CenterY="30" />
+                            </Path.RenderTransform>
+                        </Path>
+                    </Grid>
+                    <TextBlock
+                        FontSize="36"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource TextPrimaryBrush}"
+                        Margin="0,20,0,10"
+                        Text="Пошук рейсів" />
+                    <TextBlock Style="{StaticResource SubHeaderTextBlock}" Text="Знайдіть найкращі рейси для вашої подорожі" />
+                </StackPanel>
+
+                <!--  Форма пошуку  -->
+                <ScrollViewer Grid.Row="1" Margin="0,30,0,0">
+                    <StackPanel>
+                        <!--  Точка вильоту  -->
+                        <TextBlock Style="{StaticResource HeaderTextBlock}" Text="Точка вильоту" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Path Data="M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 1.82 3.16.77 1.33 1.6-.43 5.31-1.42 4.35-1.16L21 11.49c.81-.23 1.28-1.05 1.07-1.85z" Style="{StaticResource IconPath}" />
+                            <TextBox
+                                Grid.Column="1"
+                                Style="{StaticResource ModernTextBox}"
+                                Text="{Binding Departure, UpdateSourceTrigger=PropertyChanged}" />
+                        </Grid>
+
+                        <!--  Точка прибуття  -->
+                        <TextBlock
+                            Margin="0,20,0,0"
+                            Style="{StaticResource HeaderTextBlock}"
+                            Text="Точка прибуття" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Path Data="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z" Style="{StaticResource IconPath}" />
+                            <TextBox
+                                Grid.Column="1"
+                                Style="{StaticResource ModernTextBox}"
+                                Text="{Binding Arrival, UpdateSourceTrigger=PropertyChanged}" />
+                        </Grid>
+
+                        <!--  Дата вильоту  -->
+                        <TextBlock
+                            Margin="0,20,0,0"
+                            Style="{StaticResource HeaderTextBlock}"
+                            Text="Дата вильоту" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Path Data="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" Style="{StaticResource IconPath}" />
+                            <DatePicker
+                                Grid.Column="1"
+                                SelectedDate="{Binding Date, UpdateSourceTrigger=PropertyChanged}"
+                                Style="{StaticResource ModernDatePicker}" />
+                        </Grid>
+
+                        <!--  Час польоту  -->
+                        <TextBlock
+                            Margin="0,20,0,0"
+                            Style="{StaticResource HeaderTextBlock}"
+                            Text="Час польоту" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Path Data="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z" Style="{StaticResource IconPath}" />
+                            <TextBox
+                                Grid.Column="1"
+                                Style="{StaticResource ModernTextBox}"
+                                Text="{Binding FlightTime, UpdateSourceTrigger=PropertyChanged}" />
+                        </Grid>
+
+                        <!--  Кнопка пошуку  -->
+                        <Button
+                            Command="{Binding SearchFlightsCommand}"
+                            Content="Знайти рейси"
+                            Margin="0,30,0,0"
+                            Style="{StaticResource ModernButton}" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!--  Додаткові кнопки  -->
+                <StackPanel Grid.Row="2" Margin="0,20,0,0">
+                    <Button
+                        Click="AddFlightButton_Click"
+                        Margin="0,0,0,10"
+                        Style="{StaticResource ModernButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" Style="{StaticResource IconPath}" />
+                            <TextBlock Text="Додати авіарейс" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button
+                        Click="OpenUpdateFlight_Click"
+                        Margin="0,0,0,10"
+                        Style="{StaticResource ModernButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z" Style="{StaticResource IconPath}" />
+                            <TextBlock Text="Оновити рейс" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Click="OpenSearchConnectingFlights_Click" Style="{StaticResource ModernButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z" Style="{StaticResource IconPath}" />
+                            <TextBlock Text="Пошук рейсів з пересадками" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!--  Права панель - результати  -->
+        <Border
+            Background="{StaticResource SecondaryBackgroundBrush}"
+            CornerRadius="30"
+            Grid.Column="1"
+            Margin="20,20,20,20">
+            <Grid Margin="30">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock
+                    FontSize="28"
+                    FontWeight="SemiBold"
+                    Foreground="{StaticResource TextPrimaryBrush}"
+                    Margin="0,0,0,20"
+                    Text="Знайдені рейси" />
+
+                <ListBox
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Grid.Row="1"
+                    ItemsSource="{Binding FlightsList}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Background="{StaticResource InputBackgroundBrush}"
+                                CornerRadius="15"
+                                Margin="0,5"
+                                Padding="20">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel>
+                                        <TextBlock
+                                            FontSize="18"
+                                            FontWeight="SemiBold"
+                                            Foreground="{StaticResource TextPrimaryBrush}">
+                                            <Run Text="{Binding Departure}" />
+                                            <Run Text=" ✈ " />
+                                            <Run Text="{Binding Arrival}" />
+                                        </TextBlock>
+                                        <TextBlock
+                                            Foreground="{StaticResource TextSecondaryBrush}"
+                                            Margin="0,5,0,0"
+                                            Text="{Binding Date}" />
+                                    </StackPanel>
+
+                                    <Button
+                                        Command="{Binding DataContext.ShowFlightNameCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        CommandParameter="{Binding}"
+                                        Content="Детальніше"
+                                        Grid.Column="1"
+                                        Style="{StaticResource ModernButton}"
+                                        Width="130" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
